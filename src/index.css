@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Global design foundation */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #24211f;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent box sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Base document styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* React application root */
+#root {
+  min-height: 100vh;
+}

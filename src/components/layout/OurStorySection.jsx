@@ -32,7 +32,8 @@ function OurStorySection() {
               A Little About IJASCO
             </p>
 
-            <h2 className="max-w-xl font-serif text-4xl leading-[1.2] text-[#542532] md:text-5xl lg:text-6xl">
+            <h2 className="max-w-xl font-serif text-4xl leading-[1.2] text-[#542532] md:text-5xl lg:text-[3.25rem]">
+              {" "}
               Fashion should feel as personal as{" "}
               <span className="italic">you are.</span>
             </h2>

@@ -15,7 +15,7 @@ function Footer() {
         {/* Main footer content */}
         <div className="grid gap-12 border-b border-white/15 pb-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Brand */}
-          <div className="lg:col-span-1">
+          {/* <div className="lg:col-span-1">
             <a
               href="#home"
               className="inline-block font-serif text-4xl tracking-[0.12em] text-[#fffaf5]"
@@ -30,6 +30,25 @@ function Footer() {
 
             <p className="mt-6 font-serif text-lg italic text-[#e5cbb6]">
               Your Style. Your Comfort. Our Doorstep.
+            </p>
+          </div> */}
+
+          <div className="lg:col-span-1">
+            <a
+              href="#home"
+              className="inline-block transition-opacity duration-300 hover:opacity-85"
+              aria-label="IJASCO home"
+            >
+              <img
+                src="/images/ijasco-primary-logo.png"
+                alt="IJASCO — Your Style. Your Comfort. Our Doorstep."
+                className="h-auto w-full max-w-[190px]"
+              />
+            </a>
+
+            <p className="mt-5 max-w-xs text-sm leading-7 text-white/70">
+              Discover styles that feel like you. Enjoy a more personal fashion
+              experience, brought right to your doorstep.
             </p>
           </div>
 
@@ -165,12 +184,6 @@ function Footer() {
           <p className="text-xs text-white/50">
             © {currentYear} IJASCO. All rights reserved.
           </p>
-
-          {/* <p className="flex items-center gap-2 text-xs text-white/50">
-            Made with{" "}
-            <Heart size={13} className="fill-[#e5cbb6] text-[#e5cbb6]" /> for
-            fashion lovers.
-          </p> */}
 
           <a
             href="#home"

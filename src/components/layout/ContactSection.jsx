@@ -1,15 +1,20 @@
 import { MessageCircle, Phone, ArrowUpRight, Clock, House } from "lucide-react";
 
-// Replace these placeholders with actual contact details later.
-const WHATSAPP_NUMBER = "910000000000";
-const PHONE_NUMBER = "+910000000000";
-const CITY_NAME = "Your City Name";
+import { siteConfig } from "../../config/site.js";
 
 const message = encodeURIComponent(
   "Hello IJASCO! I'm interested in exploring your collections. Could you please share more details?",
 );
 
 function ContactSection() {
+  const { contact } = siteConfig;
+
+  const whatsappUrl = contact.whatsappNumber
+    ? `https://wa.me/${contact.whatsappNumber}?text=${message}`
+    : null;
+
+  const phoneUrl = contact.phoneNumber ? `tel:${contact.phoneNumber}` : null;
+
   return (
     <section
       id="contact"
@@ -50,19 +55,21 @@ function ContactSection() {
               experience.
             </p>
 
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-9 inline-flex w-fit items-center gap-3 bg-[#f5e9dc] px-7 py-4 text-xs font-medium uppercase tracking-[0.15em] text-[#642d3b] transition-colors hover:bg-white"
-            >
-              <MessageCircle size={17} />
-              Chat on WhatsApp
-              <ArrowUpRight
-                size={16}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </a>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-9 inline-flex w-fit items-center gap-3 bg-[#f5e9dc] px-7 py-4 text-xs font-medium uppercase tracking-[0.15em] text-[#642d3b] transition-colors hover:bg-white"
+              >
+                <MessageCircle size={17} />
+                Chat on WhatsApp
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+            )}
           </div>
 
           {/* Right contact details */}
@@ -77,54 +84,58 @@ function ContactSection() {
 
             <div className="mt-10 space-y-9">
               {/* WhatsApp */}
-              <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5eee7] text-[#642d3b]">
-                  <MessageCircle size={21} strokeWidth={1.4} />
+              {contact.whatsappNumber && (
+                <div className="flex items-start gap-5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5eee7] text-[#642d3b]">
+                    <MessageCircle size={21} strokeWidth={1.4} />
+                  </div>
+
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.15em] text-[#956b5c]">
+                      WhatsApp
+                    </p>
+
+                    <a
+                      href={`https://wa.me/${contact.whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block text-base text-[#542532] transition-colors hover:text-[#956b5c]"
+                    >
+                      {contact.whatsappNumber}
+                    </a>
+
+                    <p className="mt-1 text-sm text-[#8b7a73]">
+                      Message us about your favourite styles.
+                    </p>
+                  </div>
                 </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-[0.15em] text-[#956b5c]">
-                    WhatsApp
-                  </p>
-
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-block text-base text-[#542532] transition-colors hover:text-[#956b5c]"
-                  >
-                    +91 00000 00000
-                  </a>
-
-                  <p className="mt-1 text-sm text-[#8b7a73]">
-                    Message us about your favourite styles.
-                  </p>
-                </div>
-              </div>
+              )}
 
               {/* Phone */}
-              <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5eee7] text-[#642d3b]">
-                  <Phone size={21} strokeWidth={1.4} />
+              {contact.phoneNumber && (
+                <div className="flex items-start gap-5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5eee7] text-[#642d3b]">
+                    <Phone size={21} strokeWidth={1.4} />
+                  </div>
+
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.15em] text-[#956b5c]">
+                      Call Us
+                    </p>
+
+                    <a
+                      href={`tel:${contact.phoneNumber}`}
+                      className="mt-2 inline-block text-base text-[#542532] transition-colors hover:text-[#956b5c]"
+                    >
+                      {contact.phoneNumber}
+                    </a>
+
+                    <p className="mt-1 text-sm text-[#8b7a73]">
+                      Speak with us directly.
+                    </p>
+                  </div>
                 </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-[0.15em] text-[#956b5c]">
-                    Call Us
-                  </p>
-
-                  <a
-                    href={`tel:${PHONE_NUMBER}`}
-                    className="mt-2 inline-block text-base text-[#542532] transition-colors hover:text-[#956b5c]"
-                  >
-                    +91 00000 00000
-                  </a>
-
-                  <p className="mt-1 text-sm text-[#8b7a73]">
-                    Speak with us directly.
-                  </p>
-                </div>
-              </div>
+              )}
 
               {/* Shopping Experience */}
               <div className="flex items-start gap-5">
@@ -148,31 +159,33 @@ function ContactSection() {
               </div>
 
               {/* Service Area */}
-              <div className="flex items-start gap-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5eee7] text-[#642d3b]">
-                  <House size={21} strokeWidth={1.4} />
+              {contact.serviceCity && (
+                <div className="flex items-start gap-5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5eee7] text-[#642d3b]">
+                    <House size={21} strokeWidth={1.4} />
+                  </div>
+
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.15em] text-[#956b5c]">
+                      Our Service Area
+                    </p>
+
+                    <p className="mt-2 text-base text-[#542532]">
+                      {contact.serviceCity}, {contact.country}
+                    </p>
+
+                    <p className="mt-1 text-sm text-[#8b7a73]">
+                      Personalised doorstep shopping in our local area.
+                    </p>
+                  </div>
                 </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-[0.15em] text-[#956b5c]">
-                    Our Service Area
-                  </p>
-
-                  <p className="mt-2 text-base text-[#542532]">
-                    {CITY_NAME}, India
-                  </p>
-
-                  <p className="mt-1 text-sm text-[#8b7a73]">
-                    Personalised doorstep shopping in our local area.
-                  </p>
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Brand tagline */}
             <div className="mt-12 border-t border-[#e9ded5] pt-7">
               <p className="font-serif text-xl italic text-[#956b5c]">
-                Your Style. Your Comfort. Our Doorstep.
+                {siteConfig.tagline}
               </p>
             </div>
           </div>

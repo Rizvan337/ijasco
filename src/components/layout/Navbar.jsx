@@ -17,18 +17,18 @@ function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-[#fffdf9]">
       {/* Announcement strip */}
-      <div className="bg-[#542f3b] px-4 py-2 text-center">
-        <p className="text-[10px] font-medium tracking-[0.18em] text-[#f8eee8] sm:text-xs">
+      <div className="bg-[#542532] px-4 py-2.5 text-center">
+        <p className="text-[9px] font-medium tracking-[0.2em] text-[#faf6f0] sm:text-[10px]">
           A MORE PERSONAL WAY TO EXPERIENCE FASHION
         </p>
       </div>
 
       {/* Main navigation */}
       <nav
-        className="relative border-b border-[#eee7df]"
+        className="relative border-b border-[#e9e0d8]"
         aria-label="Main navigation"
       >
-        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[88px] lg:px-16">
+        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[86px] lg:px-16">
           {/* Brand */}
           <Link
             to="/"
@@ -36,26 +36,26 @@ function Navbar() {
             className="group flex flex-col items-start"
             aria-label="IJASCO home"
           >
-            <span className="font-serif text-[30px] leading-none tracking-[0.16em] text-[#542f3b] transition-opacity group-hover:opacity-75 sm:text-[34px]">
+            <span className="font-serif text-[31px] leading-none tracking-[0.14em] text-[#542532] transition-opacity duration-300 group-hover:opacity-75 sm:text-[35px]">
               IJASCO
             </span>
 
-            <span className="mt-1.5 text-[8px] tracking-[0.28em] text-[#9b817e]">
-              THE ART OF PERSONAL STYLE
+            <span className="mt-2 text-[8px] font-medium tracking-[0.22em] text-[#956b5c]">
+              YOUR STYLE. YOUR COMFORT.
             </span>
           </Link>
 
-          {/* Desktop links */}
-          <div className="hidden items-center gap-7 xl:gap-10 lg:flex">
+          {/* Desktop navigation links */}
+          <div className="hidden items-center gap-7 lg:flex xl:gap-10">
             {navigationLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="group relative py-2 text-[13px] font-medium tracking-[0.04em] text-[#51464a] transition-colors hover:text-[#542f3b]"
+                className="group relative py-3 text-[12px] font-medium tracking-[0.06em] text-[#51464a] transition-colors duration-300 hover:text-[#542532] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#956b5c]"
               >
                 {link.label}
 
-                <span className="absolute bottom-0 left-0 h-px w-0 bg-[#542f3b] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute bottom-1 left-0 h-px w-0 bg-[#956b5c] transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
           </div>
@@ -63,17 +63,17 @@ function Navbar() {
           {/* Desktop contact button */}
           <a
             href="#contact"
-            className="hidden items-center gap-2 border border-[#542f3b] px-5 py-3 text-[11px] font-medium tracking-[0.12em] text-[#542f3b] transition-all duration-300 hover:bg-[#542f3b] hover:text-white lg:inline-flex"
+            className="hidden items-center gap-2 border border-[#542532] px-5 py-3 text-[10px] font-medium tracking-[0.14em] text-[#542532] transition-all duration-300 hover:bg-[#542532] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#956b5c] lg:inline-flex"
           >
             GET IN TOUCH
             <ArrowUpRight size={15} strokeWidth={1.5} />
           </a>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile menu button */}
           <button
             type="button"
             onClick={() => setIsMenuOpen((previous) => !previous)}
-            className="flex h-11 w-11 items-center justify-center text-[#542f3b] transition-colors hover:bg-[#f5eee8] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center text-[#542532] transition-colors hover:bg-[#f5eee8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#956b5c] lg:hidden"
             aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
@@ -89,12 +89,13 @@ function Navbar() {
         {/* Mobile navigation */}
         <div
           id="mobile-navigation"
-          className={`absolute left-0 top-full w-full border-b border-[#eee7df] bg-[#fffdf9] shadow-lg transition-all duration-300 lg:hidden ${
+          className={`absolute left-0 top-full w-full border-b border-[#e9e0d8] bg-[#fffdf9] shadow-lg transition-all duration-300 lg:hidden ${
             isMenuOpen
               ? "visible translate-y-0 opacity-100"
               : "invisible -translate-y-2 opacity-0 pointer-events-none"
           }`}
           aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen}
         >
           <div className="mx-auto flex max-w-[1440px] flex-col px-6 py-5 sm:px-8">
             {navigationLinks.map((link, index) => (
@@ -102,22 +103,22 @@ function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={closeMenu}
-                tabIndex={isMenuOpen ? 0 : -1}
-                className="flex items-center justify-between border-b border-[#eee7df] py-4 text-sm text-[#51464a] transition-colors hover:text-[#542f3b]"
+                className="flex items-center justify-between border-b border-[#eee7df] py-4 text-sm text-[#51464a] transition-colors hover:text-[#542532]"
               >
                 <span>{link.label}</span>
-                <span className="text-xs text-[#b19b91]">0{index + 1}</span>
+                <span className="text-[10px] tracking-wider text-[#956b5c]">
+                  0{index + 1}
+                </span>
               </a>
             ))}
 
             <a
               href="#contact"
               onClick={closeMenu}
-              tabIndex={isMenuOpen ? 0 : -1}
-              className="mt-5 flex items-center justify-center gap-2 bg-[#542f3b] px-5 py-4 text-xs font-medium tracking-[0.14em] text-white transition-colors hover:bg-[#704653]"
+              className="mt-5 flex items-center justify-center gap-2 bg-[#542532] px-5 py-4 text-[10px] font-medium tracking-[0.15em] text-white transition-colors hover:bg-[#704653]"
             >
               GET IN TOUCH
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={15} strokeWidth={1.5} />
             </a>
           </div>
         </div>

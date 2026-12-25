@@ -1,38 +1,24 @@
-import { MessageCircle, Phone, ArrowUpRight, Heart } from "lucide-react";
+import { MessageCircle, Phone, ArrowUpRight } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
-
-const WHATSAPP_NUMBER = "910000000000";
-const PHONE_NUMBER = "+910000000000";
-const INSTAGRAM_URL = "https://www.instagram.com/your-ijasco-page/";
+import { siteConfig } from "../../config/site.js";
 
 const currentYear = new Date().getFullYear();
 
 function Footer() {
+  const { contact } = siteConfig;
+
+  const whatsappUrl = contact.whatsappNumber
+    ? `https://wa.me/${contact.whatsappNumber}`
+    : null;
+
+  const phoneUrl = contact.phoneNumber ? `tel:${contact.phoneNumber}` : null;
+
   return (
     <footer className="bg-[#542532] px-6 pb-8 pt-16 text-white md:px-12 lg:px-20 lg:pt-20">
       <div className="mx-auto max-w-7xl">
-        {/* Main footer content */}
         <div className="grid gap-12 border-b border-white/15 pb-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Brand */}
-          {/* <div className="lg:col-span-1">
-            <a
-              href="#home"
-              className="inline-block font-serif text-4xl tracking-[0.12em] text-[#fffaf5]"
-            >
-              IJASCO
-            </a>
-
-            <p className="mt-5 max-w-xs text-sm leading-7 text-white/65">
-              Discover styles that feel like you. Enjoy a more personal fashion
-              experience, brought right to your doorstep.
-            </p>
-
-            <p className="mt-6 font-serif text-lg italic text-[#e5cbb6]">
-              Your Style. Your Comfort. Our Doorstep.
-            </p>
-          </div> */}
-
           <div className="lg:col-span-1">
             <a
               href="#home"
@@ -52,51 +38,26 @@ function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Explore */}
           <div>
             <h3 className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-[#e5cbb6]">
               Explore
             </h3>
 
             <ul className="space-y-4 text-sm text-white/70">
-              <li>
-                <a href="#home" className="transition-colors hover:text-white">
-                  Home
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#collections"
-                  className="transition-colors hover:text-white"
-                >
-                  Collections
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#how-it-works"
-                  className="transition-colors hover:text-white"
-                >
-                  How It Works
-                </a>
-              </li>
-
-              <li>
-                <a href="#about" className="transition-colors hover:text-white">
-                  Our Story
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#contact"
-                  className="transition-colors hover:text-white"
-                >
-                  Contact Us
-                </a>
-              </li>
+              {[
+                ["Home", "#home"],
+                ["Collections", "#collections"],
+                ["How It Works", "#how-it-works"],
+                ["Our Story", "#about"],
+                ["Contact Us", "#contact"],
+              ].map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} className="transition-colors hover:text-white">
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -107,32 +68,18 @@ function Footer() {
             </h3>
 
             <ul className="space-y-4 text-sm text-white/70">
-              <li>
-                <a
-                  href="#collections"
-                  className="transition-colors hover:text-white"
-                >
-                  Ethnic Elegance
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#collections"
-                  className="transition-colors hover:text-white"
-                >
-                  Modern Wardrobe
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#collections"
-                  className="transition-colors hover:text-white"
-                >
-                  Occasion Wear
-                </a>
-              </li>
+              {["Ethnic Elegance", "Modern Wardrobe", "Occasion Wear"].map(
+                (collection) => (
+                  <li key={collection}>
+                    <a
+                      href="#collections"
+                      className="transition-colors hover:text-white"
+                    >
+                      {collection}
+                    </a>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
 
@@ -143,38 +90,47 @@ function Footer() {
             </h3>
 
             <div className="space-y-5">
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
-              >
-                <MessageCircle size={17} />
-                WhatsApp
-                <ArrowUpRight
-                  size={13}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </a>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Contact IJASCO on WhatsApp"
+                  className="group flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  <MessageCircle size={17} />
+                  WhatsApp
+                  <ArrowUpRight
+                    size={13}
+                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </a>
+              )}
 
-              <a
-                href={`tel:${PHONE_NUMBER}`}
-                className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
-              >
-                <Phone size={17} />
-                Call Us
-              </a>
+              {phoneUrl && (
+                <a
+                  href={phoneUrl}
+                  className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
+                  aria-label="Call IJASCO"
+                >
+                  <Phone size={17} />
+                  Call Us
+                </a>
+              )}
 
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
-              >
-                <FontAwesomeIcon icon={faInstagram} className="text-lg" />
-                Instagram
-                <ArrowUpRight size={13} />
-              </a>
+              {contact.instagramUrl && (
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit IJASCO on Instagram"
+                  className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  <FontAwesomeIcon icon={faInstagram} className="text-lg" />
+                  Instagram
+                  <ArrowUpRight size={13} />
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -182,7 +138,7 @@ function Footer() {
         {/* Bottom footer */}
         <div className="flex flex-col items-center justify-between gap-5 pt-8 text-center md:flex-row md:text-left">
           <p className="text-xs text-white/50">
-            © {currentYear} IJASCO. All rights reserved.
+            © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
           <a

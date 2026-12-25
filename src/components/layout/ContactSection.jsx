@@ -124,7 +124,7 @@ function ContactSection() {
                     </p>
 
                     <a
-                      href={`tel:${contact.phoneNumber}`}
+                      href={phoneUrl}
                       className="mt-2 inline-block text-base text-[#542532] transition-colors hover:text-[#956b5c]"
                     >
                       {contact.phoneNumber}

@@ -100,7 +100,7 @@ function OurStorySection() {
 
         {/* Brand values */}
         <div className="mt-24 grid gap-10 border-t border-[#e9ded5] pt-12 md:grid-cols-3 md:gap-8">
-          {values.map((value, index) => {
+          {values.map((value) => {
             const Icon = value.icon;
 
             return (
